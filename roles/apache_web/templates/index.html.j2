@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Характеристики сервера {{ ansible_hostname }}</title>
+</head>
+<body>
+    <h1>Характеристики управляемого хоста: {{ ansible_hostname }}</h1>
+    <ul>
+        <li><strong>Процессор (ядра):</strong> {{ ansible_processor_vcpus }}</li>
+        <li><strong>Оперативная память (RAM):</strong> {{ ansible_memtotal_mb }} MB</li>
+        <li><strong>Размер первого HDD:</strong> {{ ansible_devices.sda.size if ansible_devices.sda is defined else 'Не определен (проверьте имя диска)' }}</li>
+        <li><strong>IP-адрес:</strong> {{ ansible_default_ipv4.address }}</li>
+    </ul>
+    <p>Сайт успешно развернут с помощью роли Ansible!</p>
+</body>
+</html>

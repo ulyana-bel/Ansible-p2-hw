@@ -1,0 +1,12 @@
+---
+- name: Установить пакет tuned из репозитория apt
+  apt:
+    name: tuned
+    state: present
+    update_cache: yes
+
+- name: Запустить tuned и добавить его в автозагрузку системы
+  systemd:
+    name: tuned
+    state: started
+    enabled: yes

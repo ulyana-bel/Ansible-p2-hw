@@ -1,0 +1,84 @@
+ulyana@ubuntu22:~/ansible_second/Ansible-p2-hw$ vagrant provision
+==> hw-net1: Running provisioner: ansible...
+    hw-net1: Running ansible-playbook...
+[WARNING]: Collection community.general does not support Ansible version
+2.17.14
+
+PLAY [all] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Platform linux on host hw-net1 is using the discovered Python
+interpreter at /usr/bin/python3.10, but future installation of another Python
+interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible-
+core/2.17/reference_appendices/interpreter_discovery.html for more information.
+ok: [hw-net1]
+
+TASK [apache_web : Install Apache2 package via apt] ****************************
+changed: [hw-net1]
+
+TASK [apache_web : Configure index.html from Jinja2 template] ******************
+changed: [hw-net1]
+
+TASK [apache_web : Ensure Apache2 is started and enabled] **********************
+ok: [hw-net1]
+
+TASK [apache_web : Open port 80 in UFW firewall] *******************************
+changed: [hw-net1]
+
+TASK [apache_web : Check website availability (expect HTTP 200)] ***************
+ok: [hw-net1]
+
+TASK [apache_web : Print verification status] **********************************
+ok: [hw-net1] => {
+    "msg": "Сайт доступен! Код ответа: 200"
+}
+
+RUNNING HANDLER [apache_web : Restart Apache] **********************************
+changed: [hw-net1]
+
+PLAY RECAP *********************************************************************
+hw-net1                    : ok=8    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+==> hw-net2: Running provisioner: ansible...
+    hw-net2: Running ansible-playbook...
+[WARNING]: Collection community.general does not support Ansible version
+2.17.14
+
+PLAY [all] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Platform linux on host hw-net2 is using the discovered Python
+interpreter at /usr/bin/python3.10, but future installation of another Python
+interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible-
+core/2.17/reference_appendices/interpreter_discovery.html for more information.
+ok: [hw-net2]
+
+TASK [apache_web : Install Apache2 package via apt] ****************************
+changed: [hw-net2]
+
+TASK [apache_web : Configure index.html from Jinja2 template] ******************
+changed: [hw-net2]
+
+TASK [apache_web : Ensure Apache2 is started and enabled] **********************
+ok: [hw-net2]
+
+TASK [apache_web : Open port 80 in UFW firewall] *******************************
+changed: [hw-net2]
+
+TASK [apache_web : Check website availability (expect HTTP 200)] ***************
+ok: [hw-net2]
+
+TASK [apache_web : Print verification status] **********************************
+ok: [hw-net2] => {
+    "msg": "Сайт доступен! Код ответа: 200"
+}
+
+RUNNING HANDLER [apache_web : Restart Apache] **********************************
+changed: [hw-net2]
+
+PLAY RECAP *********************************************************************
+hw-net2                    : ok=8    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+ulyana@ubuntu22:~/ansible_second/Ansible-p2-hw$ 

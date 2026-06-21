@@ -1,0 +1,26 @@
+---
+- hosts: all
+  become: yes
+  
+  vars:
+    # Модифицированная переменная с hostname, IP и пожеланием
+    custom_system_greeting: |
+      ==================================================
+      Добро пожаловать!
+      Имя этого хоста:  {{ ansible_hostname }}
+      Сетевой IP-адрес: {{ ansible_default_ipv4.address }}
+      
+      Желаем продуктивной работы и хорошего дня,
+      уважаемый системный администратор!
+      ==================================================
+
+  tasks:
+
+    - name: --- TASK 1 Installing Apache Kafka ---
+      import_tasks: task1_kafka.yml
+
+    - name: --- TASK 2 Installing and run tuned ---
+      import_tasks: task2_tuned.yml
+
+    - name: --- TASK 3 Setting up the MOTD greeting ---
+      import_tasks: task3_motd.yml

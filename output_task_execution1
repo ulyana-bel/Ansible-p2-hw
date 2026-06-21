@@ -1,0 +1,162 @@
+ulyana@ubuntu22:~/ansible_second/Ansible-p2-hw$ vagrant up
+Bringing machine 'hw-net1' up with 'virtualbox' provider...
+Bringing machine 'hw-net2' up with 'virtualbox' provider...
+==> hw-net1: Importing base box 'ubuntu/22.04'...
+==> hw-net1: Matching MAC address for NAT networking...
+==> hw-net1: Checking if box 'ubuntu/22.04' version '1.0.0' is up to date...
+==> hw-net1: Setting the name of the VM: Ansible-p2-hw_hw-net1_1781978003075_73271
+==> hw-net1: Clearing any previously set network interfaces...
+==> hw-net1: Preparing network interfaces based on configuration...
+    hw-net1: Adapter 1: nat
+    hw-net1: Adapter 2: bridged
+==> hw-net1: Forwarding ports...
+    hw-net1: 22 (guest) => 2222 (host) (adapter 1)
+==> hw-net1: Running 'pre-boot' VM customizations...
+==> hw-net1: Booting VM...
+==> hw-net1: Waiting for machine to boot. This may take a few minutes...
+    hw-net1: SSH address: 127.0.0.1:2222
+    hw-net1: SSH username: vagrant
+    hw-net1: SSH auth method: private key
+    hw-net1: Warning: Connection reset. Retrying...
+    hw-net1: 
+    hw-net1: Vagrant insecure key detected. Vagrant will automatically replace
+    hw-net1: this with a newly generated keypair for better security.
+    hw-net1: 
+    hw-net1: Inserting generated public key within guest...
+    hw-net1: Removing insecure key from the guest if it's present...
+    hw-net1: Key inserted! Disconnecting and reconnecting using new SSH key...
+==> hw-net1: Machine booted and ready!
+==> hw-net1: Checking for guest additions in VM...
+    hw-net1: The guest additions on this VM do not match the installed version of
+    hw-net1: VirtualBox! In most cases this is fine, but in rare cases it can
+    hw-net1: prevent things such as shared folders from working properly. If you see
+    hw-net1: shared folder errors, please make sure the guest additions within the
+    hw-net1: virtual machine match the version of VirtualBox you have installed on
+    hw-net1: your host and reload your VM.
+    hw-net1: 
+    hw-net1: Guest Additions Version: 6.0.0 r127566
+    hw-net1: VirtualBox Version: 7.2
+==> hw-net1: Setting hostname...
+==> hw-net1: Configuring and enabling network interfaces...
+==> hw-net1: Mounting shared folders...
+    hw-net1: /home/ulyana/ansible_second/Ansible-p2-hw => /vagrant
+==> hw-net1: Running provisioner: ansible...
+    hw-net1: Running ansible-playbook...
+
+PLAY [all] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Platform linux on host hw-net1 is using the discovered Python
+interpreter at /usr/bin/python3.10, but future installation of another Python
+interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible-
+core/2.17/reference_appendices/interpreter_discovery.html for more information.
+ok: [hw-net1]
+
+TASK [Create directory for Kafka extraction] ***********************************
+changed: [hw-net1]
+
+TASK [Download Apache Kafka archive from archive repo] *************************
+changed: [hw-net1]
+
+TASK [Unarchive Kafka to destination folder] ***********************************
+changed: [hw-net1]
+
+TASK [Установить пакет tuned из репозитория apt] *******************************
+changed: [hw-net1]
+
+TASK [Запустить tuned и добавить его в автозагрузку системы] *******************
+ok: [hw-net1]
+
+TASK [Обновить файл приветствия системы (MOTD)] ********************************
+changed: [hw-net1]
+
+PLAY RECAP *********************************************************************
+hw-net1                    : ok=7    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+==> hw-net2: Importing base box 'ubuntu/22.04'...
+==> hw-net2: Matching MAC address for NAT networking...
+==> hw-net2: Checking if box 'ubuntu/22.04' version '1.0.0' is up to date...
+==> hw-net2: Setting the name of the VM: Ansible-p2-hw_hw-net2_1781978275072_63223
+==> hw-net2: Fixed port collision for 22 => 2222. Now on port 2200.
+==> hw-net2: Clearing any previously set network interfaces...
+==> hw-net2: Preparing network interfaces based on configuration...
+    hw-net2: Adapter 1: nat
+    hw-net2: Adapter 2: bridged
+==> hw-net2: Forwarding ports...
+    hw-net2: 22 (guest) => 2200 (host) (adapter 1)
+==> hw-net2: Running 'pre-boot' VM customizations...
+==> hw-net2: Booting VM...
+==> hw-net2: Waiting for machine to boot. This may take a few minutes...
+    hw-net2: SSH address: 127.0.0.1:2200
+    hw-net2: SSH username: vagrant
+    hw-net2: SSH auth method: private key
+    hw-net2: Warning: Connection reset. Retrying...
+    hw-net2: Warning: Remote connection disconnect. Retrying...
+    hw-net2: 
+    hw-net2: Vagrant insecure key detected. Vagrant will automatically replace
+    hw-net2: this with a newly generated keypair for better security.
+    hw-net2: 
+    hw-net2: Inserting generated public key within guest...
+    hw-net2: Removing insecure key from the guest if it's present...
+    hw-net2: Key inserted! Disconnecting and reconnecting using new SSH key...
+==> hw-net2: Machine booted and ready!
+==> hw-net2: Checking for guest additions in VM...
+    hw-net2: The guest additions on this VM do not match the installed version of
+    hw-net2: VirtualBox! In most cases this is fine, but in rare cases it can
+    hw-net2: prevent things such as shared folders from working properly. If you see
+    hw-net2: shared folder errors, please make sure the guest additions within the
+    hw-net2: virtual machine match the version of VirtualBox you have installed on
+    hw-net2: your host and reload your VM.
+    hw-net2: 
+    hw-net2: Guest Additions Version: 6.0.0 r127566
+    hw-net2: VirtualBox Version: 7.2
+==> hw-net2: Setting hostname...
+==> hw-net2: Configuring and enabling network interfaces...
+==> hw-net2: Mounting shared folders...
+    hw-net2: /home/ulyana/ansible_second/Ansible-p2-hw => /vagrant
+==> hw-net2: Running provisioner: ansible...
+    hw-net2: Running ansible-playbook...
+
+PLAY [all] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Platform linux on host hw-net2 is using the discovered Python
+interpreter at /usr/bin/python3.10, but future installation of another Python
+interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible-
+core/2.17/reference_appendices/interpreter_discovery.html for more information.
+ok: [hw-net2]
+
+TASK [Create directory for Kafka extraction] ***********************************
+changed: [hw-net2]
+
+TASK [Download Apache Kafka archive from archive repo] *************************
+changed: [hw-net2]
+
+TASK [Unarchive Kafka to destination folder] ***********************************
+changed: [hw-net2]
+
+TASK [Установить пакет tuned из репозитория apt] *******************************
+changed: [hw-net2]
+
+TASK [Запустить tuned и добавить его в автозагрузку системы] *******************
+ok: [hw-net2]
+
+TASK [Обновить файл приветствия системы (MOTD)] ********************************
+changed: [hw-net2]
+
+PLAY RECAP *********************************************************************
+hw-net2                    : ok=7    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+ulyana@ubuntu22:~/ansible_second/Ansible-p2-hw$ vagrant ssh hw-net1 -c "cat /etc/motd"
+==================================================
+Вход на сервер hw-net1!
+homework Ulyana Bel выполнена.
+==================================================
+ulyana@ubuntu22:~/ansible_second/Ansible-p2-hw$ vagrant ssh hw-net2 -c "cat /etc/motd"
+==================================================
+Вход на сервер hw-net2!
+homework Ulyana Bel выполнена.
+==================================================
+ulyana@ubuntu22:~/ansible_second/Ansible-p2-hw$ 

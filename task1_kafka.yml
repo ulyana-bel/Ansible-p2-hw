@@ -1,0 +1,18 @@
+---
+- name: Create directory for Kafka extraction
+  file:
+    path: /opt/kafka_dest
+    state: directory
+    mode: '0755'
+
+- name: Download Apache Kafka archive from archive repo
+  get_url:
+    url: https://archive.apache.org/dist/kafka/3.7.0/kafka_2.12-3.7.0.tgz
+    dest: /tmp/kafka_2.12-3.7.0.tgz
+    mode: '0644'
+
+- name: Unarchive Kafka to destination folder
+  unarchive:
+    src: /tmp/kafka_2.12-3.7.0.tgz
+    dest: /opt/kafka_dest
+    remote_src: yes

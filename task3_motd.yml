@@ -1,0 +1,6 @@
+---
+- name: Обновить файл приветствия системы (MOTD)
+  copy:
+    content: "{{ custom_system_greeting }}"
+    dest: /etc/motd
+    mode: '0644'
